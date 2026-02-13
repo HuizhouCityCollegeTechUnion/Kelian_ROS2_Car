@@ -1,0 +1,25 @@
+# 换源
+sudo sed -i -e 's@//ports.ubuntu.com/\? @//ports.ubuntu.com/ubuntu-ports @g' \
+            -e 's@//ports.ubuntu.com@//mirrors.ustc.edu.cn@g' \
+            /etc/apt/sources.list
+
+# 安装colcon
+pip install -U colcon-common-extensions
+
+# 安装奥比中光相机
+sudo apt install nlohmann-json3-dev
+
+# 安装依赖库
+sudo apt install ros-humble-robot-localization ros-humble-xacro ros-humble-joint-state-publisher ros-humble-joint-state-publisher-gui 
+
+# 其它依赖库(可选)
+sudo apt install ros-humble-diagnostic-updater ros-humble-geographic-msgs libgeographic-dev geographiclib-tools
+
+# 编译imu相关
+cd ~/ros2_ws/src
+git clone https://github.com/ccny-ros-pkg/imu_tools.git -b humble
+sudo apt install libeigen3-dev
+colcon build
+
+# 库
+sudo apt install ros-humble-diagnostic-aggregator
